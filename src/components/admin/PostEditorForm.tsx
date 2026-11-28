@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import type { Category, Post } from "@/db/schema";
+import { uploadAdminImage } from "@/lib/admin-image-upload";
 import { slugify } from "@/lib/slug";
 import { MarkdownRenderer } from "../MarkdownRenderer";
 
@@ -19,7 +20,7 @@ const RichTextEditor = dynamic(
 interface PostEditorFormProps {
   categories: Category[];
   initialPost?: Post;
-  r2Enabled: boolean;
+  imageUploadEnabled: boolean;
 }
 
 function toDateInputValue(dateVal?: Date | string | null): string {
@@ -31,7 +32,7 @@ function toDateInputValue(dateVal?: Date | string | null): string {
 export function PostEditorForm({
   categories,
   initialPost,
-  r2Enabled,
+  imageUploadEnabled,
 }: PostEditorFormProps) {
   const router = useRouter();
   const isEditing = Boolean(initialPost);
@@ -76,22 +77,13 @@ export function PostEditorForm({
     setError("");
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const uploadRes = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
-      const uploadData = await uploadRes.json();
-      if (!uploadRes.ok) {
-        setError(uploadData.error || "Gagal menyimpan gambar ke /img.");
-        return;
-      }
-
-      setCoverUrl(uploadData.filename);
-    } catch {
-      setError("Terjadi kesalahan saat menyimpan gambar ke /img.");
+      setCoverUrl(await uploadAdminImage(file, "covers"));
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat mengunggah gambar."
+      );
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -286,9 +278,14 @@ export function PostEditorForm({
           type="file"
           className="input"
           accept="image/webp,image/jpeg,image/png,image/avif"
-          disabled={uploading}
+          disabled={uploading || !imageUploadEnabled}
           onChange={handleFileUpload}
         />
+        {!imageUploadEnabled && (
+          <span className="field-hint">
+            Konfigurasikan penyimpanan gambar untuk mengaktifkan upload.
+          </span>
+        )}
         {uploading && <span className="field-hint">Mengunggah gambar...</span>}
         {coverUrl && (
           <span className="field-hint">
@@ -328,7 +325,7 @@ export function PostEditorForm({
             <RichTextEditor
               value={content}
               onChange={setContent}
-              r2Enabled={r2Enabled}
+              imageUploadEnabled={imageUploadEnabled}
             />
           </div>
         ) : (

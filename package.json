@@ -29,6 +29,7 @@
   "homepage": "https://github.com/hajir1/portofolio#readme",
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
     "drizzle-orm": "^0.45.4",
     "next": "^15.5.29",
     "react": "^19.3.1",

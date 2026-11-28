@@ -3,17 +3,18 @@
 import { useMemo, useRef, useState } from "react";
 import ReactQuill from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
+import { uploadAdminImage } from "@/lib/admin-image-upload";
 
 interface RichTextEditorProps {
   value: string;
   onChange: (value: string) => void;
-  r2Enabled: boolean;
+  imageUploadEnabled: boolean;
 }
 
 export function RichTextEditor({
   value,
   onChange,
-  r2Enabled,
+  imageUploadEnabled,
 }: RichTextEditorProps) {
   const editorRef = useRef<ReactQuill>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -35,31 +36,14 @@ export function RichTextEditor({
     setImageError("");
 
     try {
-      const presignRes = await fetch("/api/admin/upload", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contentType: file.type, purpose: "content" }),
-      });
-      const presignData = await presignRes.json();
-      if (!presignRes.ok) {
-        setImageError(presignData.error || "Gagal menyiapkan upload gambar.");
-        return;
-      }
-
-      const putRes = await fetch(presignData.uploadUrl, {
-        method: "PUT",
-        headers: { "Content-Type": file.type },
-        body: file,
-      });
-      if (!putRes.ok) {
-        setImageError("Gagal mengunggah gambar ke Cloudflare R2.");
-        return;
-      }
-
-      insertImage(presignData.publicFileUrl);
+      insertImage(await uploadAdminImage(file, "content"));
       setImageDialogOpen(false);
-    } catch {
-      setImageError("Terjadi kesalahan saat mengunggah gambar.");
+    } catch (error) {
+      setImageError(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat mengunggah gambar."
+      );
     } finally {
       setUploadingImage(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -143,7 +127,7 @@ export function RichTextEditor({
               </button>
             </div>
 
-            {r2Enabled && (
+            {imageUploadEnabled && (
               <div className="field">
                 <label className="field-label">Unggah dari perangkat</label>
                 <input

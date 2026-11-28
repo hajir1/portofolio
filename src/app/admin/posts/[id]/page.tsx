@@ -4,7 +4,7 @@ import { AdminNav } from "@/components/admin/AdminNav";
 import { PostEditorForm } from "@/components/admin/PostEditorForm";
 import { getAdminSession } from "@/lib/auth";
 import { getAllCategoriesAdmin, getPostByIdAdmin } from "@/lib/queries";
-import { getR2Config } from "@/lib/r2";
+import { getImageStorageStatus } from "@/lib/image-storage";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +36,7 @@ export default async function EditPostPage({
     notFound();
   }
 
-  const r2Enabled = Boolean(getR2Config());
+  const imageUploadEnabled = getImageStorageStatus().enabled;
 
   return (
     <div className="container-wide">
@@ -45,7 +45,7 @@ export default async function EditPostPage({
       <PostEditorForm
         categories={categories}
         initialPost={post}
-        r2Enabled={r2Enabled}
+        imageUploadEnabled={imageUploadEnabled}
       />
     </div>
   );

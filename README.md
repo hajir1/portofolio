@@ -8,19 +8,20 @@ Portofolio berbasis blog minimalis dengan **Next.js App Router**, **Drizzle ORM*
 - **Dukungan Bahasa (ID / EN)**: toggle bahasa instan di header tanpa memutus ISR cache.
 - **Single Admin Auth**: login aman via `ADMIN_USERNAME` + `ADMIN_PASSWORD` + `AUTH_SECRET` (`httpOnly` signed cookie), proteksi Edge Middleware di `/admin` & `/api/admin`.
 - **Dashboard Admin (`/admin`)**:
-  - CRUD artikel Markdown dengan pratinjau langsung, slug, ringkasan, cover URL (plus opsional upload langsung ke Cloudflare R2), kategori, tag, bahasa, status (`draft`/`published`), dan tanggal.
+  - CRUD artikel Markdown dengan pratinjau langsung, slug, ringkasan, cover URL (upload gambar ke Vercel Blob secara default, atau Cloudflare R2), kategori, tag, bahasa, status (`draft`/`published`), dan tanggal.
   - Manajemen Menu & Kategori Blog Dinamis (`/admin/categories`): tambah, edit, urutkan (`↑`/`↓`), dan sembunyikan/tampilkan kategori pada navigasi tanpa edit kode.
 - **View Counter Efisien**: filter bot, deduplikasi harian (`post_view_logs` + `sessionStorage`) tanpa invalidasi ISR cache.
 
 ## Setup Lokal
 
 1. Salin `.env.example` menjadi `.env.local` dan isi variabel lingkungan.
-2. Push skema ke Neon & isi data awal:
+2. Buat Blob store di Vercel, lalu tambahkan `BLOB_READ_WRITE_TOKEN` ke `.env.local` dan environment variables deployment. `IMAGE_STORAGE_PROVIDER` default ke `blob`; untuk migrasi ke R2, ubah nilainya menjadi `r2` dan isi variabel `R2_*`.
+3. Push skema ke Neon & isi data awal:
    ```bash
    npm run db:push
    npm run db:seed
    ```
-3. Jalankan development server:
+4. Jalankan development server:
    ```bash
    npm run dev
    ```

@@ -3,15 +3,18 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Project } from "@/db/schema";
+import { uploadAdminImage } from "@/lib/admin-image-upload";
 
 interface ProjectsManagerProps {
   initialProjects: Project[];
+  imageUploadEnabled: boolean;
 }
 
 const DEFAULT_CATEGORIES = ["Institution", "Education", "SaaS", "Web app", "Community"];
 
 export function ProjectsManager({
   initialProjects,
+  imageUploadEnabled,
 }: ProjectsManagerProps) {
   const router = useRouter();
   const [items, setItems] = useState(initialProjects);
@@ -85,22 +88,13 @@ export function ProjectsManager({
     setError("");
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const uploadRes = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
-      const uploadData = await uploadRes.json();
-      if (!uploadRes.ok) {
-        setError(uploadData.error || "Gagal menyimpan gambar ke /img.");
-        return;
-      }
-
-      setCoverUrl(uploadData.filename);
-    } catch {
-      setError("Terjadi kesalahan saat menyimpan gambar ke /img.");
+      setCoverUrl(await uploadAdminImage(file, "covers"));
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat mengunggah gambar."
+      );
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -365,9 +359,14 @@ export function ProjectsManager({
               type="file"
               className="input"
               accept="image/webp,image/jpeg,image/png,image/avif"
-              disabled={uploading}
+              disabled={uploading || !imageUploadEnabled}
               onChange={handleFileUpload}
             />
+            {!imageUploadEnabled && (
+              <span className="field-hint">
+                Konfigurasikan penyimpanan gambar untuk mengaktifkan upload.
+              </span>
+            )}
             {uploading && <span className="field-hint">Mengunggah gambar...</span>}
             {coverUrl && (
               <span className="field-hint">
