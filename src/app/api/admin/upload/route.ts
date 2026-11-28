@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: { contentType?: unknown };
+  let body: { contentType?: unknown; purpose?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -52,7 +52,8 @@ export async function POST(req: NextRequest) {
 
   const yearMonth = new Date().toISOString().slice(0, 7);
   const randomId = crypto.randomBytes(8).toString("hex");
-  const objectKey = `covers/${yearMonth}/${randomId}.${ext}`;
+  const folder = body.purpose === "content" ? "content" : "covers";
+  const objectKey = `${folder}/${yearMonth}/${randomId}.${ext}`;
 
   const { uploadUrl, publicFileUrl } = createR2PresignedPutUrl(
     config,

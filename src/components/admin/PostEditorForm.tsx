@@ -1,10 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import type { Category, Post } from "@/db/schema";
 import { slugify } from "@/lib/slug";
 import { MarkdownRenderer } from "../MarkdownRenderer";
+
+const RichTextEditor = dynamic(
+  () =>
+    import("./RichTextEditor").then((module) => module.RichTextEditor),
+  {
+    ssr: false,
+    loading: () => <div className="card text-meta">Memuat editor...</div>,
+  }
+);
 
 interface PostEditorFormProps {
   categories: Category[];
@@ -314,7 +324,7 @@ export function PostEditorForm({
       <div className="field">
         <div className="section-head" style={{ marginBottom: 0 }}>
           <label htmlFor="content" className="field-label">
-            Konten (Markdown)
+            Konten Artikel
           </label>
           <div className="header-actions">
             <button
@@ -335,14 +345,13 @@ export function PostEditorForm({
         </div>
 
         {!previewMode ? (
-          <textarea
-            id="content"
-            required
-            className="textarea textarea-mono"
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            placeholder="Tulis artikel dalam format Markdown..."
-          />
+          <div id="content">
+            <RichTextEditor
+              value={content}
+              onChange={setContent}
+              r2Enabled={r2Enabled}
+            />
+          </div>
         ) : (
           <div className="card">
             {content.trim() ? (
