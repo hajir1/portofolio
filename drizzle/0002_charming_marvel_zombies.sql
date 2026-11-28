@@ -1,0 +1,1 @@
+ALTER TABLE "posts" ADD COLUMN "seo_enabled" boolean DEFAULT true NOT NULL;

@@ -53,6 +53,9 @@ export function PostEditorForm({
   const [status, setStatus] = useState<"draft" | "published">(
     initialPost?.status ?? "draft"
   );
+  const [seoEnabled, setSeoEnabled] = useState(
+    initialPost?.seoEnabled ?? false
+  );
   const [publishedAt, setPublishedAt] = useState(
     toDateInputValue(initialPost?.publishedAt ?? initialPost?.createdAt)
   );
@@ -105,6 +108,7 @@ export function PostEditorForm({
       tags,
       language,
       status,
+      seoEnabled,
       publishedAt,
     };
 
@@ -190,6 +194,23 @@ export function PostEditorForm({
           onChange={(e) => setSummary(e.target.value)}
           placeholder="Ringkasan singkat 1-2 kalimat untuk kartu daftar blog dan meta description."
         />
+      </div>
+
+      <div className="field">
+        <label className="seo-option">
+          <input
+            type="checkbox"
+            checked={seoEnabled}
+            onChange={(e) => setSeoEnabled(e.target.checked)}
+          />
+          <span>
+            <span className="field-label">Optimasi SEO</span>
+            <span className="field-hint">
+              Jika aktif, artikel dapat diindeks dan diikuti mesin pencari serta
+              dimasukkan ke sitemap. Jika nonaktif, artikel diberi noindex.
+            </span>
+          </span>
+        </label>
       </div>
 
       <div className="form-grid-2">

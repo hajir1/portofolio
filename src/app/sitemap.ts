@@ -25,10 +25,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: cat.createdAt,
   }));
 
-  const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: post.updatedAt,
-  }));
+  const postRoutes: MetadataRoute.Sitemap = posts
+    .filter((post) => post.seoEnabled)
+    .map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: post.updatedAt,
+    }));
 
   return [...staticRoutes, ...categoryRoutes, ...postRoutes];
 }

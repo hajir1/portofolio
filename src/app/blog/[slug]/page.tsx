@@ -32,13 +32,27 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.summary,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
+    robots: {
+      index: post.seoEnabled,
+      follow: post.seoEnabled,
+    },
     openGraph: {
       type: "article",
       title: post.title,
       description: post.summary,
+      url: `/blog/${post.slug}`,
       publishedTime: toISO(post.publishedAt ?? post.createdAt),
       images: coverSrc ? [{ url: coverSrc }] : undefined,
       tags: post.tags,
+    },
+    twitter: {
+      card: coverSrc ? "summary_large_image" : "summary",
+      title: post.title,
+      description: post.summary,
+      images: coverSrc ? [coverSrc] : undefined,
     },
   };
 }

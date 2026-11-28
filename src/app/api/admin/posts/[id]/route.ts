@@ -71,6 +71,8 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
         : [];
   const language = body.language === "en" ? "en" : "id";
   const status = body.status === "published" ? "published" : "draft";
+  const seoEnabled =
+    typeof body.seoEnabled === "boolean" ? body.seoEnabled : undefined;
 
   let publishedAt: Date | null = null;
   if (typeof body.publishedAt === "string" && body.publishedAt.trim()) {
@@ -103,6 +105,7 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
         tags,
         language,
         status,
+        ...(seoEnabled !== undefined ? { seoEnabled } : {}),
         publishedAt,
         updatedAt: new Date(),
       })
@@ -116,6 +119,7 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
     revalidateTag(CACHE_TAGS.posts);
     revalidatePath("/");
     revalidatePath("/blog");
+    revalidatePath("/sitemap.xml");
     revalidatePath(`/blog/${updated.slug}`);
 
     return NextResponse.json({ post: updated });

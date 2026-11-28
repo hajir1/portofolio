@@ -50,6 +50,8 @@ export async function POST(req: NextRequest) {
         : [];
   const language = body.language === "en" ? "en" : "id";
   const status = body.status === "published" ? "published" : "draft";
+  const seoEnabled =
+    typeof body.seoEnabled === "boolean" ? body.seoEnabled : true;
 
   let publishedAt: Date | null = null;
   if (typeof body.publishedAt === "string" && body.publishedAt.trim()) {
@@ -82,6 +84,7 @@ export async function POST(req: NextRequest) {
         tags,
         language,
         status,
+        seoEnabled,
         views: crypto.randomInt(50, 501),
         publishedAt,
       })
@@ -90,6 +93,7 @@ export async function POST(req: NextRequest) {
     revalidateTag(CACHE_TAGS.posts);
     revalidatePath("/");
     revalidatePath("/blog");
+    revalidatePath("/sitemap.xml");
     revalidatePath(`/blog/${created.slug}`);
 
     return NextResponse.json({ post: created }, { status: 201 });

@@ -15,6 +15,13 @@
       "when": 1795863454349,
       "tag": "0001_safe_bloodstrike",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795888495416,
+      "tag": "0002_charming_marvel_zombies",
+      "breakpoints": true
     }
   ]
 }

@@ -102,6 +102,8 @@ select {
 
 .main-content {
   flex: 1;
+  width: 100%;
+  min-width: 0;
   padding-block: var(--space-8) var(--space-16);
 }
 
@@ -450,6 +452,7 @@ select {
 
 /* ---------- Artikel Detail & Markdown Prose ---------- */
 .article-header {
+  min-width: 0;
   padding-bottom: var(--space-6);
   border-bottom: var(--border-width) solid var(--border);
   margin-bottom: var(--space-8);
@@ -466,9 +469,17 @@ select {
 }
 
 .prose {
+  min-width: 0;
+  max-width: 100%;
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
 }
 
 .prose h1,
@@ -538,6 +549,9 @@ select {
 }
 
 .prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
   width: 100%;
   border-collapse: collapse;
   margin: 0 0 var(--space-5);
@@ -588,6 +602,21 @@ select {
 .field-hint {
   font-size: var(--text-xs);
   color: var(--text-muted);
+}
+
+.seo-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.seo-option input {
+  margin: 3px 0 0;
+}
+
+.seo-option > span {
+  display: grid;
+  gap: var(--space-1);
 }
 
 .input,

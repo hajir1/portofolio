@@ -45,6 +45,7 @@ export const posts = pgTable("posts", {
     .default(sql`'{}'::text[]`),
   language: text("language").$type<"id" | "en">().notNull().default("id"),
   status: text("status").$type<"draft" | "published">().notNull().default("draft"),
+  seoEnabled: boolean("seo_enabled").notNull().default(true),
   views: integer("views").notNull().default(0),
   publishedAt: timestamp("published_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
