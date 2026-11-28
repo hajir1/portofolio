@@ -1,34 +1,26 @@
-# Portofolio Usam Muhazir
+# Portofolio & Blog — Usam Muhazir
 
-Situs statis satu halaman: PC 3D di tengah, saat digulir PC berputar, layarnya mengetik biodata,
-lalu kamera **masuk ke layar** sampai layar memenuhi viewport. Proyek-proyek kemudian bergulir
-*di dalam* layar itu, dan di akhir kamera mundur lagi ke bagian kontak.
+Portofolio berbasis blog minimalis dengan **Next.js App Router**, **Drizzle ORM**, dan **Neon PostgreSQL**, dirancang efisien untuk **Vercel Hobby**.
 
-Tidak ada proses build untuk situsnya. Cukup unggah folder ini (Vercel / GitHub Pages).
-Bisa juga dibuka langsung dengan klik dua kali `index.html` (file://): semua skrip adalah `<script>` biasa, bukan ES module.
+## Ringkasan Fitur
 
-## Struktur
+- **Design Tokens Terpusat** (`src/styles/tokens.css`): warna lembut off-white (`#FAFAF9`) / soft black (`#1A1A1A`), Light Mode default + Dark Mode opsional, skala font ketat (`12, 14, 16, 22, 28, 48px`), radius (`4, 8, 12px`), tanpa shadow, pemisah border `1px`.
+- **Dukungan Bahasa (ID / EN)**: toggle bahasa instan di header tanpa memutus ISR cache.
+- **Single Admin Auth**: login aman via `ADMIN_USERNAME` + `ADMIN_PASSWORD` + `AUTH_SECRET` (`httpOnly` signed cookie), proteksi Edge Middleware di `/admin` & `/api/admin`.
+- **Dashboard Admin (`/admin`)**:
+  - CRUD artikel Markdown dengan pratinjau langsung, slug, ringkasan, cover URL (plus opsional upload langsung ke Cloudflare R2), kategori, tag, bahasa, status (`draft`/`published`), dan tanggal.
+  - Manajemen Menu & Kategori Blog Dinamis (`/admin/categories`): tambah, edit, urutkan (`↑`/`↓`), dan sembunyikan/tampilkan kategori pada navigasi tanpa edit kode.
+- **View Counter Efisien**: filter bot, deduplikasi harian (`post_view_logs` + `sessionStorage`) tanpa invalidasi ISR cache.
 
-| File | Isi |
-|---|---|
-| `index.html` | Semua teks, daftar proyek, CSS |
-| `assets/app.js` | Alur scroll, biodata yang diketik (`CONFIG` di atas file) |
-| `src/scene.js` | Objek 3D PC dan isi layar 3D |
-| `assets/scene.min.js` | Hasil bundel `src/scene.js` + three.js (hanya modul yang dipakai) |
-| `assets/img/` | Screenshot proyek (WebP, 17 sampai 57 KB) |
+## Setup Lokal
 
-## Menambah / mengubah proyek
-
-Salin satu `<li class="win">` di `index.html`. Gambar opsional: tanpa gambar, pakai
-`<div class="ph">teks</div>` sebagai sampul. Simpan gambar baru sebagai WebP lebar ±960 px.
-Ubah juga angka `01 / 10` di `#os-count` bila jumlah proyek berubah (dihitung otomatis saat JS jalan).
-
-## Mengubah objek 3D
-
-Edit `src/scene.js`, lalu bundel ulang:
-
-```bash
-cd tools
-npm install
-npm run build   # menulis ../assets/scene.min.js
-```
+1. Salin `.env.example` menjadi `.env.local` dan isi variabel lingkungan.
+2. Push skema ke Neon & isi data awal:
+   ```bash
+   npm run db:push
+   npm run db:seed
+   ```
+3. Jalankan development server:
+   ```bash
+   npm run dev
+   ```

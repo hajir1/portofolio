@@ -1,0 +1,98 @@
+/* ==========================================================================
+   DESIGN TOKENS — Single Source of Truth
+   --------------------------------------------------------------------------
+   Semua warna, skala tipografi, radius, spasi, dan border didefinisikan di
+   sini agar konsisten dan mudah diubah dari satu tempat.
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. Warna — Light Mode (Default) ----------
+     Menggunakan putih hangat (#FAFAF9) dan hitam lembut (#1A1A1A),
+     bukan #FFFFFF / #000000 murni agar nyaman dibaca lama. */
+  --bg: #FAFAF9;
+  --bg-subtle: #F3F3F0;
+  --bg-muted: #EAEAE5;
+
+  --text: #1A1A1A;
+  --text-secondary: #52524E;
+  --text-muted: #6E6E68;
+
+  --border: #E0E0DA;
+  --border-strong: #B5B5AD;
+
+  --accent: #1A1A1A;
+  --accent-text: #FAFAF9;
+
+  --status-published-bg: #ECEFE9;
+  --status-published-text: #274C2E;
+  --status-draft-bg: #F2EFE6;
+  --status-draft-text: #6B531A;
+  --danger-bg: #F9EBEB;
+  --danger-text: #991B1B;
+  --danger-border: #E5BDBD;
+
+  /* ---------- 2. Skala Font (HANYA 12, 14, 16, 22, 28, 48px) ---------- */
+  --text-xs: 12px;   /* Metadata: tanggal, jumlah baca, badge, caption */
+  --text-sm: 14px;   /* Navigasi, label form, excerpt card, tombol sekunder */
+  --text-base: 16px; /* Teks paragraf utama, isi artikel, input */
+  --text-lg: 22px;   /* Judul card artikel, sub-judul section (h3) */
+  --text-xl: 28px;   /* Judul section (h2), sub-judul artikel, judul halaman arsip/admin */
+  --text-3xl: 48px;  /* Khusus judul hero utama (h1) */
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.65;
+
+  /* ---------- 3. Font Family ---------- */
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---------- 4. Border Radius (HANYA 4, 8, 12px) ---------- */
+  --radius-sm: 4px;  /* Tag, badge status, inline code */
+  --radius-md: 8px;  /* Tombol, input, nav item, blok kode */
+  --radius-lg: 12px; /* Card artikel, panel, kontainer gambar cover */
+
+  /* ---------- 5. Border & Tanpa Shadow ---------- */
+  --border-width: 1px;
+  --shadow: none;
+
+  /* ---------- 6. Spasi & Lebar Kontainer ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --container-reading: 760px;
+  --container-wide: 1040px;
+}
+
+/* ---------- Dark Mode (Opsional via toggle data-theme="dark") ---------- */
+[data-theme="dark"] {
+  --bg: #141413;
+  --bg-subtle: #1C1C1A;
+  --bg-muted: #262623;
+
+  --text: #F2F2EF;
+  --text-secondary: #A6A6A0;
+  --text-muted: #8E8E87;
+
+  --border: #2C2C28;
+  --border-strong: #4A4A44;
+
+  --accent: #F2F2EF;
+  --accent-text: #141413;
+
+  --status-published-bg: #1A281D;
+  --status-published-text: #8FD19E;
+  --status-draft-bg: #2A2518;
+  --status-draft-text: #E2C578;
+  --danger-bg: #2B1818;
+  --danger-text: #F5A3A3;
+  --danger-border: #5C2B2B;
+}
