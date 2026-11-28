@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { PostWithCategory } from "@/lib/queries";
+import { getCoverImageSrc } from "@/lib/cover-image";
 import { usePreferences } from "./PreferencesProvider";
 
 export function PostCard({ post }: { post: PostWithCategory }) {
@@ -18,13 +19,14 @@ export function PostCard({ post }: { post: PostWithCategory }) {
       ? post.category.nameEn
       : post.category.name
     : null;
+  const coverSrc = getCoverImageSrc(post.coverUrl);
 
   return (
-    <li className={`post-card ${post.coverUrl ? "post-card-has-cover" : ""}`}>
-      {post.coverUrl && (
+    <li className={`post-card ${coverSrc ? "post-card-has-cover" : ""}`}>
+      {coverSrc && (
         <Link href={`/blog/${post.slug}`} aria-label={post.title}>
           <img
-            src={post.coverUrl}
+            src={coverSrc}
             alt={post.title}
             className="post-cover-thumb"
             loading="lazy"

@@ -1,6 +1,7 @@
 "use client";
 
 import type { Project } from "@/db/schema";
+import { getCoverImageSrc } from "@/lib/cover-image";
 import { usePreferences } from "./PreferencesProvider";
 
 export function WorkCard({
@@ -16,12 +17,13 @@ export function WorkCard({
   const summary =
     lang === "en" && project.summaryEn ? project.summaryEn : project.summary;
   const num = String(index + 1).padStart(2, "0");
+  const coverSrc = getCoverImageSrc(project.coverUrl);
 
   return (
     <li className="work-item">
-      {project.coverUrl && (
+      {coverSrc && (
         <img
-          src={project.coverUrl}
+          src={coverSrc}
           alt={title}
           className="post-cover-thumb"
           loading="lazy"

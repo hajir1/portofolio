@@ -6,7 +6,6 @@ import { ProjectsManager } from "@/components/admin/ProjectsManager";
 import { hasDatabaseUrl } from "@/db";
 import { getAdminSession } from "@/lib/auth";
 import { getAllProjectsAdmin } from "@/lib/queries";
-import { getR2Config } from "@/lib/r2";
 
 export const dynamic = "force-dynamic";
 
@@ -33,8 +32,6 @@ export default async function AdminProjectsPage() {
   const projects = await getAllProjectsAdmin();
   const visibleCount = projects.filter((p) => p.isVisible).length;
   const featuredCount = projects.filter((p) => p.isFeatured && p.isVisible).length;
-  const r2Enabled = Boolean(getR2Config());
-
   return (
     <div className="container-wide">
       <AdminNav />
@@ -54,7 +51,7 @@ export default async function AdminProjectsPage() {
         </Link>
       </div>
 
-      <ProjectsManager initialProjects={projects} r2Enabled={r2Enabled} />
+      <ProjectsManager initialProjects={projects} />
     </div>
   );
 }

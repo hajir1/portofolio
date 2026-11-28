@@ -18,7 +18,7 @@ export function SiteFooter() {
             GitHub
           </a>
           <a href="mailto:usammuhajir047@gmail.com">Email</a>
-          <Link href="/admin">{t.navAdmin}</Link>
+          {/* <Link href="/admin">{t.navAdmin}</Link> */}
         </div>
       </div>
     </footer>

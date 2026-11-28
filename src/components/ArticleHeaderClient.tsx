@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { getCoverImageSrc } from "@/lib/cover-image";
 import type { PostWithCategory } from "@/lib/queries";
 import { usePreferences } from "./PreferencesProvider";
 import { ViewCounter } from "./ViewCounter";
@@ -19,6 +20,7 @@ export function ArticleHeaderClient({ post }: { post: PostWithCategory }) {
       ? post.category.nameEn
       : post.category.name
     : null;
+  const coverSrc = getCoverImageSrc(post.coverUrl);
 
   return (
     <header className="article-header">
@@ -61,9 +63,9 @@ export function ArticleHeaderClient({ post }: { post: PostWithCategory }) {
         </div>
       )}
 
-      {post.coverUrl && (
+      {coverSrc && (
         <img
-          src={post.coverUrl}
+          src={coverSrc}
           alt={post.title}
           className="article-cover"
         />

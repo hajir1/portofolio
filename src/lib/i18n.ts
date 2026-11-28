@@ -32,7 +32,7 @@ export const DICTIONARY = {
     publishedOn: "Dipublikasikan",
     contactTitle: "Kontak",
     contactLead: "Terbuka untuk diskusi proyek maupun kolaborasi riset.",
-    footerNote: "Dibangun dengan Next.js & Neon PostgreSQL",
+    footerNote: "allrights reserved",
     themeLight: "Terang",
     themeDark: "Gelap",
     langToggleLabel: "EN",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleHeaderClient } from "@/components/ArticleHeaderClient";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import { getCoverImageSrc } from "@/lib/cover-image";
 import { getPublishedPostBySlug } from "@/lib/queries";
 
 export const revalidate = 3600;
@@ -26,6 +27,8 @@ export async function generateMetadata({
     return { title: "Artikel tidak ditemukan" };
   }
 
+  const coverSrc = getCoverImageSrc(post.coverUrl);
+
   return {
     title: post.title,
     description: post.summary,
@@ -34,7 +37,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.summary,
       publishedTime: toISO(post.publishedAt ?? post.createdAt),
-      images: post.coverUrl ? [{ url: post.coverUrl }] : undefined,
+      images: coverSrc ? [{ url: coverSrc }] : undefined,
       tags: post.tags,
     },
   };

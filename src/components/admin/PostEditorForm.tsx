@@ -76,33 +76,22 @@ export function PostEditorForm({
     setError("");
 
     try {
-      const presignRes = await fetch("/api/admin/upload", {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const uploadRes = await fetch("/api/admin/upload", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contentType: file.type }),
+        body: formData,
       });
-      const presignData = await presignRes.json();
-      if (!presignRes.ok) {
-        setError(presignData.error || "Gagal menyiapkan upload R2.");
-        setUploading(false);
+      const uploadData = await uploadRes.json();
+      if (!uploadRes.ok) {
+        setError(uploadData.error || "Gagal menyimpan gambar ke /img.");
         return;
       }
 
-      const putRes = await fetch(presignData.uploadUrl, {
-        method: "PUT",
-        headers: { "Content-Type": file.type },
-        body: file,
-      });
-
-      if (!putRes.ok) {
-        setError("Gagal mengunggah file ke Cloudflare R2. Periksa CORS bucket R2.");
-        setUploading(false);
-        return;
-      }
-
-      setCoverUrl(presignData.publicFileUrl);
+      setCoverUrl(uploadData.filename);
     } catch {
-      setError("Terjadi kesalahan saat mengunggah ke R2.");
+      setError("Terjadi kesalahan saat menyimpan gambar ke /img.");
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -289,35 +278,25 @@ export function PostEditorForm({
       </div>
 
       <div className="field">
-        <label htmlFor="coverUrl" className="field-label">
-          URL Gambar Cover (Opsional)
+        <label htmlFor="coverImage" className="field-label">
+          Gambar Cover (Opsional)
         </label>
-        <div className="header-actions" style={{ alignItems: "stretch" }}>
-          <input
-            id="coverUrl"
-            type="text"
-            className="input"
-            value={coverUrl}
-            onChange={(e) => setCoverUrl(e.target.value)}
-            placeholder="https://cdn.domainkamu.com/covers/artikel.webp atau /img/epkl.webp"
-          />
-          {r2Enabled && (
-            <label className="btn btn-secondary" style={{ whiteSpace: "nowrap" }}>
-              {uploading ? "Mengunggah..." : "Upload ke R2"}
-              <input
-                type="file"
-                accept="image/webp,image/jpeg,image/png,image/avif"
-                hidden
-                disabled={uploading}
-                onChange={handleFileUpload}
-              />
-            </label>
-          )}
-        </div>
+        <input
+          id="coverImage"
+          type="file"
+          className="input"
+          accept="image/webp,image/jpeg,image/png,image/avif"
+          disabled={uploading}
+          onChange={handleFileUpload}
+        />
+        {uploading && <span className="field-hint">Mengunggah gambar...</span>}
+        {coverUrl && (
+          <span className="field-hint">
+            Gambar tersimpan: {coverUrl.split("/").pop()}
+          </span>
+        )}
         <span className="field-hint">
-          {r2Enabled
-            ? "Cloudflare R2 aktif: bisa paste URL langsung atau upload WebP/PNG/JPG ke R2."
-            : "Paste URL dari Cloudflare R2 / CDN eksternal atau path lokal (/img/...)."}
+          Pilih WebP, JPG, PNG, atau AVIF (maksimal 5 MB). File tersimpan di folder /img dan nama filenya di database.
         </span>
       </div>
 
@@ -364,7 +343,11 @@ export function PostEditorForm({
       </div>
 
       <div className="header-actions">
-        <button type="submit" className="btn" disabled={saving}>
+        <button
+          type="submit"
+          className="btn"
+          disabled={saving || uploading}
+        >
           {saving
             ? "Menyimpan..."
             : isEditing

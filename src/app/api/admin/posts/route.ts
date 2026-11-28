@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { requireDb } from "@/db";
@@ -81,6 +82,7 @@ export async function POST(req: NextRequest) {
         tags,
         language,
         status,
+        views: crypto.randomInt(50, 501),
         publishedAt,
       })
       .returning();
