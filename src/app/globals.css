@@ -474,7 +474,19 @@ select {
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   color: var(--text);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.prose a,
+.prose code {
   overflow-wrap: anywhere;
+}
+
+.article-reading-width {
+  width: 100%;
+  max-width: calc(var(--container-reading) - var(--space-4) - var(--space-4));
+  margin-inline: auto;
 }
 
 .prose img {
@@ -668,6 +680,21 @@ select {
 
 .ql-editor {
   min-height: 340px;
+  line-height: var(--leading-normal);
+}
+
+.ql-editor h1,
+.ql-editor h2 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
+.ql-editor h3,
+.ql-editor h4 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-snug);
 }
 
 .ql-snow .ql-stroke {

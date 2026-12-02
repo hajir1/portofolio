@@ -351,11 +351,13 @@ export function PostEditorForm({
           </div>
         ) : (
           <div className="card">
-            {content.trim() ? (
-              <MarkdownRenderer content={content} />
-            ) : (
-              <p className="text-meta">Belum ada konten untuk dipratinjau.</p>
-            )}
+            <div className="article-reading-width">
+              {content.trim() ? (
+                <MarkdownRenderer content={content} />
+              ) : (
+                <p className="text-meta">Belum ada konten untuk dipratinjau.</p>
+              )}
+            </div>
           </div>
         )}
       </div>
