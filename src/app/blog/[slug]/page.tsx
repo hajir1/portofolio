@@ -66,9 +66,11 @@ export default async function BlogDetailPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <article className="container">
-      <ArticleHeaderClient post={post} />
-      <MarkdownRenderer content={post.content} />
+    <article className="container-wide">
+      <div className="article-reading-width">
+        <ArticleHeaderClient post={post} />
+        <MarkdownRenderer content={post.content} />
+      </div>
     </article>
   );
 }

@@ -469,7 +469,7 @@ select {
 }
 
 .prose {
-  width: 80%;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
   font-size: var(--text-base);
@@ -499,7 +499,7 @@ select {
 
 .article-reading-width {
   width: 100%;
-  max-width: calc(var(--container-reading) - var(--space-4) - var(--space-4));
+  max-width: calc(var(--container-wide) - var(--space-4) - var(--space-4));
   margin-inline: auto;
 }
 
@@ -828,6 +828,10 @@ select {
 
 /* ---------- Responsive (Mobile-first) ---------- */
 @media (min-width: 640px) {
+  .article-reading-width {
+    width: 80%;
+  }
+
   .post-card-has-cover {
     grid-template-columns: 200px 1fr;
     align-items: start;
