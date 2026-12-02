@@ -469,11 +469,13 @@ select {
 }
 
 .prose {
+  width: 80%;
   min-width: 0;
   max-width: 100%;
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   color: var(--text);
+  white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
 }
