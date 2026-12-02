@@ -485,6 +485,18 @@ select {
   overflow-wrap: anywhere;
 }
 
+.prose .ql-align-center {
+  text-align: center;
+}
+
+.prose .ql-align-right {
+  text-align: right;
+}
+
+.prose .ql-align-justify {
+  text-align: justify;
+}
+
 .article-reading-width {
   width: 100%;
   max-width: calc(var(--container-reading) - var(--space-4) - var(--space-4));
