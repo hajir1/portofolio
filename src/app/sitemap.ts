@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/`, lastModified: new Date() },
     { url: `${baseUrl}/blog`, lastModified: new Date() },
     { url: `${baseUrl}/works`, lastModified: new Date() },
+    { url: `${baseUrl}/certificates`, lastModified: new Date() },
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((cat) => ({

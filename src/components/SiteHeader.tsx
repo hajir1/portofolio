@@ -2,16 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { Category } from "@/db/schema";
 import { usePreferences } from "./PreferencesProvider";
 
-interface SiteHeaderProps {
-  categories: Category[];
-}
-
-export function SiteHeader({ categories }: SiteHeaderProps) {
+export function SiteHeader() {
   const pathname = usePathname();
-  const { theme, toggleTheme, lang, toggleLang, t } = usePreferences();
+  const { theme, toggleTheme, toggleLang, t } = usePreferences();
 
   return (
     <header className="site-header">
@@ -30,25 +25,17 @@ export function SiteHeader({ categories }: SiteHeaderProps) {
           >
             {t.navBlog}
           </Link>
-          {/* Menu kategori blog dinamis dari database Neon */}
-          {categories.map((cat) => {
-            const href = `/blog/category/${cat.slug}`;
-            const label = lang === "en" && cat.nameEn ? cat.nameEn : cat.name;
-            return (
-              <Link
-                key={cat.id}
-                href={href}
-                className={`nav-link ${pathname === href ? "active" : ""}`}
-              >
-                {label}
-              </Link>
-            );
-          })}
           <Link
             href="/works"
             className={`nav-link ${pathname === "/works" ? "active" : ""}`}
           >
             {t.navWorks}
+          </Link>
+          <Link
+            href="/certificates"
+            className={`nav-link ${pathname === "/certificates" ? "active" : ""}`}
+          >
+            {t.navCertificates}
           </Link>
         </nav>
 

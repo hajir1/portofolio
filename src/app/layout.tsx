@@ -3,7 +3,6 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { PreferencesProvider } from "@/components/PreferencesProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getVisibleCategories } from "@/lib/queries";
 import "./globals.css";
 
 const inter = Inter({
@@ -35,6 +34,9 @@ export const metadata: Metadata = {
       "Portofolio dan blog teknis Usam Muhazir — catatan pengembangan web, arsitektur sistem, dan eksplorasi AI.",
     siteName: "Usam Muhazir",
   },
+  icons: {
+    icon: "/img/Usam-Muhazir.webp",
+  },
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}var l=localStorage.getItem('lang');if(l==='en'||l==='id'){document.documentElement.lang=l;}}catch(e){}})();`;
@@ -44,8 +46,6 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const categories = await getVisibleCategories();
-
   return (
     <html
       lang="id"
@@ -61,7 +61,7 @@ export default async function RootLayout({
           <a href="#main-content" className="skip-link">
             Skip to content
           </a>
-          <SiteHeader categories={categories} />
+          <SiteHeader />
           <main id="main-content" className="main-content">
             {children}
           </main>

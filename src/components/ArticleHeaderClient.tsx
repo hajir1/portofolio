@@ -51,7 +51,7 @@ export function ArticleHeaderClient({ post }: { post: PostWithCategory }) {
       <h1 className="h-hero" style={{ marginBottom: "var(--space-3)" }}>
         {post.title}
       </h1>
-      <p className="text-lead">{post.summary}</p>
+      <p className="text-lead article-summary">{post.summary}</p>
 
       {post.tags.length > 0 && (
         <div className="tag-row" style={{ marginTop: "var(--space-4)" }}>
