@@ -374,7 +374,7 @@ export function ProjectsManager({
               </span>
             )}
             <span className="field-hint">
-              Pilih WebP, JPG, PNG, atau AVIF (maksimal 5 MB). File tersimpan di folder /img dan nama filenya di database.
+              Pilih WebP, JPG, PNG, atau AVIF (maks. 5 MB); otomatis dikonversi ke WebP.
             </span>
           </div>
 

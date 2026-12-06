@@ -22,6 +22,13 @@
       "when": 1795888495416,
       "tag": "0002_charming_marvel_zombies",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796599755131,
+      "tag": "0003_nebulous_gunslinger",
+      "breakpoints": true
     }
   ]
 }

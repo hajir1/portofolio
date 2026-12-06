@@ -10,7 +10,7 @@ export const DICTIONARY = {
     heroBadge: "Full-stack Developer · Malang",
     heroTitle: "Membangun web yang cepat, bersih, dan bermanfaat.",
     heroLead:
-      "Saya Usam Muhazir, mahasiswa dan pengembang full-stack di Malang. Menulis catatan seputar rekayasa web, analisis teknologi, dan perjalanan menuju AI & machine learning.",
+      "Saya Usam Muhazir, mahasiswa dan pengembang full-stack di Malang. Menulis catatan seputar rekayasa web, analisis teknologi, dan perjalanan menuju AI.",
     heroCtaBlog: "Baca artikel",
     heroCtaContact: "Hubungi saya",
     aboutTitle: "Tentang singkat",
@@ -50,7 +50,7 @@ export const DICTIONARY = {
     heroBadge: "Full-stack Developer · Malang",
     heroTitle: "Building fast, clean, and useful web software.",
     heroLead:
-      "I'm Usam Muhazir, a student and full-stack developer based in Malang. Writing notes on web engineering, technology analysis, and exploring AI & machine learning.",
+      "I'm Usam Muhazir, a student and full-stack developer based in Malang. Writing notes on web engineering, technology analysis, and exploring AI.",
     heroCtaBlog: "Read articles",
     heroCtaContact: "Get in touch",
     aboutTitle: "About",

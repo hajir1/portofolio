@@ -1,16 +1,13 @@
 "use client";
 
 import { usePreferences } from "./PreferencesProvider";
+import type { Certificate } from "@/db/schema";
 
-interface Certificate {
-  image: string;
-  title: string;
-  description: string;
+interface CertificatesClientProps {
+  certificates: Certificate[];
 }
 
-const certificates: Certificate[] = [];
-
-export function CertificatesClient() {
+export function CertificatesClient({ certificates }: CertificatesClientProps) {
   const { t } = usePreferences();
 
   return (

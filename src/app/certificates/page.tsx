@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CertificatesClient } from "@/components/CertificatesClient";
+import { getVisibleCertificates } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "Sertifikat & Penghargaan",
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
     "Sertifikat dan penghargaan yang pernah diraih oleh Usam Muhazir.",
 };
 
-export default function CertificatesPage() {
-  return <CertificatesClient />;
+export default async function CertificatesPage() {
+  const certificates = await getVisibleCertificates();
+  return <CertificatesClient certificates={certificates} />;
 }

@@ -3,9 +3,11 @@ import { unstable_cache } from "next/cache";
 import { db, hasDatabaseUrl, requireDb } from "@/db";
 import {
   categories,
+  certificates,
   posts,
   projects,
   type Category,
+  type Certificate,
   type Post,
   type Project,
 } from "@/db/schema";
@@ -18,6 +20,7 @@ export const CACHE_TAGS = {
   posts: "blog-posts",
   categories: "blog-categories",
   projects: "portfolio-projects",
+  certificates: "portfolio-certificates",
 } as const;
 
 const getVisibleCategoriesCached = unstable_cache(
@@ -204,4 +207,33 @@ export async function getProjectByIdAdmin(id: number): Promise<Project | null> {
     .where(eq(projects.id, id))
     .limit(1);
   return rows[0] ?? null;
+}
+
+const getVisibleCertificatesCached = unstable_cache(
+  async (): Promise<Certificate[]> => {
+    if (!hasDatabaseUrl() || !db) return [];
+    return db
+      .select()
+      .from(certificates)
+      .where(eq(certificates.isVisible, true))
+      .orderBy(asc(certificates.sortOrder), asc(certificates.id));
+  },
+  ["visible-certificates"],
+  { revalidate: 3600, tags: [CACHE_TAGS.certificates] }
+);
+
+export async function getVisibleCertificates(): Promise<Certificate[]> {
+  try {
+    return await getVisibleCertificatesCached();
+  } catch {
+    return [];
+  }
+}
+
+export async function getAllCertificatesAdmin(): Promise<Certificate[]> {
+  const database = requireDb();
+  return database
+    .select()
+    .from(certificates)
+    .orderBy(asc(certificates.sortOrder), asc(certificates.id));
 }

@@ -32,6 +32,12 @@ export function AdminNav() {
           Proyek
         </Link>
         <Link
+          href="/admin/certificates"
+          className={`nav-link ${pathname === "/admin/certificates" ? "active" : ""}`}
+        >
+          Sertifikat
+        </Link>
+        <Link
           href="/admin/categories"
           className={`nav-link ${pathname === "/admin/categories" ? "active" : ""}`}
         >

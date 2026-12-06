@@ -10,9 +10,6 @@ import {
 
 const ALLOWED_TYPES: Record<string, string> = {
   "image/webp": "webp",
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/avif": "avif",
 };
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
