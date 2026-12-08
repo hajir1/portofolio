@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { requireDb } from "@/db";
-import { certificates } from "@/db/schema";
+import { categories, certificates } from "@/db/schema";
 import { getAdminSession } from "@/lib/auth";
 import { CACHE_TAGS } from "@/lib/queries";
 
@@ -43,17 +43,44 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
     }
     updates.title = body.title.trim();
   }
+  if ("titleEn" in body) {
+    if (body.titleEn !== null && typeof body.titleEn !== "string") {
+      return NextResponse.json({ error: "Nama bahasa Inggris tidak valid." }, { status: 400 });
+    }
+    updates.titleEn =
+      typeof body.titleEn === "string" ? body.titleEn.trim() || null : null;
+  }
   if ("description" in body) {
     if (typeof body.description !== "string" || !body.description.trim()) {
       return NextResponse.json({ error: "Deskripsi sertifikat wajib diisi." }, { status: 400 });
     }
     updates.description = body.description.trim();
   }
+  if ("descriptionEn" in body) {
+    if (body.descriptionEn !== null && typeof body.descriptionEn !== "string") {
+      return NextResponse.json({ error: "Deskripsi bahasa Inggris tidak valid." }, { status: 400 });
+    }
+    updates.descriptionEn =
+      typeof body.descriptionEn === "string"
+        ? body.descriptionEn.trim() || null
+        : null;
+  }
   if ("image" in body) {
     if (typeof body.image !== "string" || !body.image.trim()) {
       return NextResponse.json({ error: "Gambar sertifikat wajib diisi." }, { status: 400 });
     }
     updates.image = body.image.trim();
+  }
+  if ("categoryId" in body) {
+    if (
+      body.categoryId !== null &&
+      (typeof body.categoryId !== "number" ||
+        !Number.isInteger(body.categoryId) ||
+        body.categoryId <= 0)
+    ) {
+      return NextResponse.json({ error: "Kategori tidak valid." }, { status: 400 });
+    }
+    updates.categoryId = body.categoryId;
   }
   if (typeof body.sortOrder === "number" && Number.isFinite(body.sortOrder)) {
     updates.sortOrder = body.sortOrder;
@@ -63,6 +90,17 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
   }
 
   const db = requireDb();
+  if (updates.categoryId != null) {
+    const [category] = await db
+      .select({ id: categories.id })
+      .from(categories)
+      .where(eq(categories.id, updates.categoryId))
+      .limit(1);
+    if (!category) {
+      return NextResponse.json({ error: "Kategori tidak ditemukan." }, { status: 400 });
+    }
+  }
+
   const [updated] = await db
     .update(certificates)
     .set(updates)

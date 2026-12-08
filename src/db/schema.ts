@@ -110,8 +110,13 @@ export type NewProject = typeof projects.$inferInsert;
 export const certificates = pgTable("certificates", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
+  titleEn: text("title_en"),
   description: text("description").notNull(),
+  descriptionEn: text("description_en"),
   image: text("image").notNull(),
+  categoryId: integer("category_id").references(() => categories.id, {
+    onDelete: "set null",
+  }),
   sortOrder: integer("sort_order").notNull().default(0),
   isVisible: boolean("is_visible").notNull().default(true),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),

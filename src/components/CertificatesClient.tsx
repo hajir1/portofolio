@@ -1,14 +1,14 @@
 "use client";
 
 import { usePreferences } from "./PreferencesProvider";
-import type { Certificate } from "@/db/schema";
+import type { CertificateWithCategory } from "@/lib/queries";
 
 interface CertificatesClientProps {
-  certificates: Certificate[];
+  certificates: CertificateWithCategory[];
 }
 
 export function CertificatesClient({ certificates }: CertificatesClientProps) {
-  const { t } = usePreferences();
+  const { t, lang } = usePreferences();
 
   return (
     <div className="container">
@@ -26,23 +26,39 @@ export function CertificatesClient({ certificates }: CertificatesClientProps) {
           </div>
         ) : (
           <ul className="certificate-grid">
-            {certificates.map((certificate, idx) => (
-              <li key={idx}>
-                <article className="certificate-card">
-                  <img
-                    src={certificate.image}
-                    alt={certificate.title}
-                    className="certificate-image"
-                  />
-                  <div className="certificate-details">
-                    <h2 className="h-card">{certificate.title}</h2>
-                    <p className="certificate-description">
-                      {certificate.description}
-                    </p>
-                  </div>
-                </article>
-              </li>
-            ))}
+            {certificates.map((certificate) => {
+              const title =
+                lang === "en" && certificate.titleEn
+                  ? certificate.titleEn
+                  : certificate.title;
+              const description =
+                lang === "en" && certificate.descriptionEn
+                  ? certificate.descriptionEn
+                  : certificate.description;
+              const categoryName =
+                lang === "en" && certificate.category?.nameEn
+                  ? certificate.category.nameEn
+                  : certificate.category?.name;
+
+              return (
+                <li key={certificate.id}>
+                  <article className="certificate-card">
+                    <img
+                      src={certificate.image}
+                      alt={title}
+                      className="certificate-image"
+                    />
+                    <div className="certificate-details">
+                      <h2 className="h-card">{title}</h2>
+                      {categoryName && (
+                        <span className="badge">{categoryName}</span>
+                      )}
+                      <p className="certificate-description">{description}</p>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>

@@ -1,25 +1,31 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import type { Certificate } from "@/db/schema";
+import type { Category, Certificate } from "@/db/schema";
 import { uploadAdminImage } from "@/lib/admin-image-upload";
 
 interface CertificatesManagerProps {
   initialCertificates: Certificate[];
+  categories: Category[];
   imageUploadEnabled: boolean;
 }
 
 export function CertificatesManager({
   initialCertificates,
+  categories,
   imageUploadEnabled,
 }: CertificatesManagerProps) {
   const router = useRouter();
   const [items, setItems] = useState(initialCertificates);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [title, setTitle] = useState("");
+  const [titleEn, setTitleEn] = useState("");
   const [description, setDescription] = useState("");
+  const [descriptionEn, setDescriptionEn] = useState("");
   const [image, setImage] = useState("");
+  const [categoryId, setCategoryId] = useState("");
   const [isVisible, setIsVisible] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -38,8 +44,11 @@ export function CertificatesManager({
   function startEdit(certificate: Certificate) {
     setEditingId(certificate.id);
     setTitle(certificate.title);
+    setTitleEn(certificate.titleEn ?? "");
     setDescription(certificate.description);
+    setDescriptionEn(certificate.descriptionEn ?? "");
     setImage(certificate.image);
+    setCategoryId(certificate.categoryId ? String(certificate.categoryId) : "");
     setIsVisible(certificate.isVisible);
     setError("");
     window.scrollTo({ top: 0 });
@@ -48,8 +57,11 @@ export function CertificatesManager({
   function resetForm() {
     setEditingId(null);
     setTitle("");
+    setTitleEn("");
     setDescription("");
+    setDescriptionEn("");
     setImage("");
+    setCategoryId("");
     setIsVisible(true);
     setError("");
   }
@@ -87,8 +99,11 @@ export function CertificatesManager({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             title,
+            titleEn: titleEn.trim() || null,
             description,
+            descriptionEn: descriptionEn.trim() || null,
             image,
+            categoryId: categoryId ? Number(categoryId) : null,
             isVisible,
             sortOrder:
               editingId === null
@@ -192,8 +207,22 @@ export function CertificatesManager({
           </div>
 
           <div className="field">
+            <label htmlFor="certificate-title-en" className="field-label">
+              Nama sertifikat (English, opsional)
+            </label>
+            <input
+              id="certificate-title-en"
+              type="text"
+              className="input"
+              value={titleEn}
+              onChange={(event) => setTitleEn(event.target.value)}
+              placeholder="Example: Web Developer Competency Certificate"
+            />
+          </div>
+
+          <div className="field">
             <label htmlFor="certificate-description" className="field-label">
-              Deskripsi
+              Deskripsi (Indonesia)
             </label>
             <textarea
               id="certificate-description"
@@ -203,6 +232,44 @@ export function CertificatesManager({
               onChange={(event) => setDescription(event.target.value)}
               placeholder="Penyelenggara, kompetensi, atau keterangan sertifikat."
             />
+          </div>
+
+          <div className="field">
+            <label htmlFor="certificate-description-en" className="field-label">
+              Deskripsi (English, opsional)
+            </label>
+            <textarea
+              id="certificate-description-en"
+              className="textarea"
+              value={descriptionEn}
+              onChange={(event) => setDescriptionEn(event.target.value)}
+              placeholder="Issuer, competencies, or certificate details."
+            />
+          </div>
+
+          <div className="field">
+            <label htmlFor="certificate-category" className="field-label">
+              Kategori
+            </label>
+            <select
+              id="certificate-category"
+              className="select"
+              value={categoryId}
+              onChange={(event) => setCategoryId(event.target.value)}
+            >
+              <option value="">Tanpa kategori</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                  {category.nameEn ? ` / ${category.nameEn}` : ""}
+                  {!category.isVisible ? " (Disembunyikan)" : ""}
+                </option>
+              ))}
+            </select>
+            <span className="field-hint">
+              Kelola daftar kategori di{" "}
+              <Link href="/admin/categories">halaman kategori</Link>.
+            </span>
           </div>
 
           <div className="field">
@@ -264,6 +331,7 @@ export function CertificatesManager({
           <thead>
             <tr>
               <th>Sertifikat</th>
+              <th>Kategori</th>
               <th>Tampilan Publik</th>
               <th>Aksi</th>
             </tr>
@@ -271,7 +339,7 @@ export function CertificatesManager({
           <tbody>
             {items.length === 0 ? (
               <tr>
-                <td colSpan={3} className="text-meta">
+                <td colSpan={4} className="text-meta">
                   Belum ada sertifikat. Tambahkan sertifikat pertama melalui formulir di atas.
                 </td>
               </tr>
@@ -281,6 +349,11 @@ export function CertificatesManager({
                   <td>
                     <div style={{ fontWeight: 600 }}>{certificate.title}</div>
                     <div className="text-meta">{certificate.description}</div>
+                  </td>
+                  <td>
+                    {categories.find(
+                      (category) => category.id === certificate.categoryId
+                    )?.name ?? "—"}
                   </td>
                   <td>
                     <button

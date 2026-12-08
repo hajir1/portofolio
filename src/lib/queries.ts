@@ -16,6 +16,10 @@ export interface PostWithCategory extends Post {
   category: Category | null;
 }
 
+export interface CertificateWithCategory extends Certificate {
+  category: Category | null;
+}
+
 export const CACHE_TAGS = {
   posts: "blog-posts",
   categories: "blog-categories",
@@ -210,19 +214,32 @@ export async function getProjectByIdAdmin(id: number): Promise<Project | null> {
 }
 
 const getVisibleCertificatesCached = unstable_cache(
-  async (): Promise<Certificate[]> => {
+  async (): Promise<CertificateWithCategory[]> => {
     if (!hasDatabaseUrl() || !db) return [];
-    return db
-      .select()
+
+    const rows = await db
+      .select({
+        certificate: certificates,
+        category: categories,
+      })
       .from(certificates)
+      .leftJoin(categories, eq(certificates.categoryId, categories.id))
       .where(eq(certificates.isVisible, true))
       .orderBy(asc(certificates.sortOrder), asc(certificates.id));
+
+    return rows.map((row) => ({
+      ...row.certificate,
+      category: row.category,
+    }));
   },
   ["visible-certificates"],
-  { revalidate: 3600, tags: [CACHE_TAGS.certificates] }
+  {
+    revalidate: 3600,
+    tags: [CACHE_TAGS.certificates, CACHE_TAGS.categories],
+  }
 );
 
-export async function getVisibleCertificates(): Promise<Certificate[]> {
+export async function getVisibleCertificates(): Promise<CertificateWithCategory[]> {
   try {
     return await getVisibleCertificatesCached();
   } catch {

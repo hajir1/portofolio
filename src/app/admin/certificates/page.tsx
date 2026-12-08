@@ -5,7 +5,7 @@ import { CertificatesManager } from "@/components/admin/CertificatesManager";
 import { hasDatabaseUrl } from "@/db";
 import { getAdminSession } from "@/lib/auth";
 import { getImageStorageStatus } from "@/lib/image-storage";
-import { getAllCertificatesAdmin } from "@/lib/queries";
+import { getAllCategoriesAdmin, getAllCertificatesAdmin } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +20,12 @@ function isMissingTableError(error: unknown): boolean {
 
   while (typeof current === "object" && current !== null && !seen.has(current)) {
     seen.add(current);
-    if ("code" in current && current.code === "42P01") return true;
+    if (
+      "code" in current &&
+      (current.code === "42P01" || current.code === "42703")
+    ) {
+      return true;
+    }
     if (!("cause" in current)) return false;
     current = current.cause;
   }
@@ -54,7 +59,7 @@ export default async function AdminCertificatesPage() {
       <div className="container-wide">
         <AdminNav />
         <div className="alert-error">
-          Tabel <code>certificates</code> belum tersedia di database. Jalankan{" "}
+          Skema sertifikat di database belum diperbarui. Jalankan{" "}
           <code>npm run db:push</code> dengan <code>DATABASE_URL</code> yang sama
           dengan database di Vercel, lalu muat ulang halaman.
         </div>
@@ -62,6 +67,7 @@ export default async function AdminCertificatesPage() {
     );
   }
 
+  const categories = await getAllCategoriesAdmin();
   const imageUploadEnabled = getImageStorageStatus().enabled;
   const visibleCount = certificates.filter((certificate) => certificate.isVisible).length;
 
@@ -81,6 +87,7 @@ export default async function AdminCertificatesPage() {
 
       <CertificatesManager
         initialCertificates={certificates}
+        categories={categories}
         imageUploadEnabled={imageUploadEnabled}
       />
     </div>

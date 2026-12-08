@@ -29,6 +29,13 @@
       "when": 1796599755131,
       "tag": "0003_nebulous_gunslinger",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796713949407,
+      "tag": "0004_special_sentinel",
+      "breakpoints": true
     }
   ]
 }

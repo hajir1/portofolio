@@ -10,7 +10,7 @@ Portofolio berbasis blog minimalis dengan **Next.js App Router**, **Drizzle ORM*
 - **Dashboard Admin (`/admin`)**:
   - CRUD artikel Markdown dengan pratinjau langsung, slug, ringkasan, cover URL (upload gambar ke Vercel Blob secara default, atau Cloudflare R2), kategori, tag, bahasa, status (`draft`/`published`), dan tanggal.
   - Manajemen Menu & Kategori Blog Dinamis (`/admin/categories`): tambah, edit, urutkan (`↑`/`↓`), dan sembunyikan/tampilkan kategori pada navigasi tanpa edit kode.
-  - Manajemen sertifikat (`/admin/certificates`): tambah, edit, hapus, dan atur visibilitas sertifikat pada halaman publik `/certificates`.
+  - Manajemen sertifikat (`/admin/certificates`): tambah, edit, hapus, atur visibilitas, isi nama/deskripsi Indonesia dan English, serta pilih kategori dari tabel kategori pada halaman publik `/certificates`.
 - **Upload gambar admin**: gambar JPG, PNG, AVIF, dan WebP otomatis dikonversi ke WebP sebelum disimpan ke Vercel Blob atau Cloudflare R2.
 - **View Counter Efisien**: filter bot, deduplikasi harian (`post_view_logs` + `sessionStorage`) tanpa invalidasi ISR cache.
 
