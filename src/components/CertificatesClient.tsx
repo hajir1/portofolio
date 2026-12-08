@@ -26,8 +26,8 @@ export function CertificatesClient({ certificates }: CertificatesClientProps) {
           </div>
         ) : (
           <ul className="certificate-grid">
-            {certificates.map((certificate) => (
-              <li key={certificate.title}>
+            {certificates.map((certificate, idx) => (
+              <li key={idx}>
                 <article className="certificate-card">
                   <img
                     src={certificate.image}

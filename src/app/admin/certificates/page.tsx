@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+function isMissingTableError(error: unknown): boolean {
+  const seen = new Set<unknown>();
+  let current = error;
+
+  while (typeof current === "object" && current !== null && !seen.has(current)) {
+    seen.add(current);
+    if ("code" in current && current.code === "42P01") return true;
+    if (!("cause" in current)) return false;
+    current = current.cause;
+  }
+
+  return false;
+}
+
 export default async function AdminCertificatesPage() {
   const session = await getAdminSession();
   if (!session) redirect("/admin/login");
@@ -30,7 +44,24 @@ export default async function AdminCertificatesPage() {
     );
   }
 
-  const certificates = await getAllCertificatesAdmin();
+  let certificates;
+  try {
+    certificates = await getAllCertificatesAdmin();
+  } catch (error) {
+    if (!isMissingTableError(error)) throw error;
+
+    return (
+      <div className="container-wide">
+        <AdminNav />
+        <div className="alert-error">
+          Tabel <code>certificates</code> belum tersedia di database. Jalankan{" "}
+          <code>npm run db:push</code> dengan <code>DATABASE_URL</code> yang sama
+          dengan database di Vercel, lalu muat ulang halaman.
+        </div>
+      </div>
+    );
+  }
+
   const imageUploadEnabled = getImageStorageStatus().enabled;
   const visibleCount = certificates.filter((certificate) => certificate.isVisible).length;
 
