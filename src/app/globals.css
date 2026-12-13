@@ -723,6 +723,12 @@ select {
   background-color: var(--bg-subtle);
 }
 
+.ql-toolbar.ql-snow .ql-table::after {
+  content: "▦";
+  font-size: 18px;
+  line-height: 1;
+}
+
 .ql-container.ql-snow {
   min-height: 340px;
   border-radius: 0 0 var(--radius-md) var(--radius-md);

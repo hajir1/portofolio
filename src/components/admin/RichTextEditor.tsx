@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import ReactQuill from "react-quill-new";
+import type TableModule from "quill/modules/table";
 import "react-quill-new/dist/quill.snow.css";
 import { uploadAdminImage } from "@/lib/admin-image-upload";
 
@@ -22,6 +23,13 @@ export function RichTextEditor({
   const [imageUrl, setImageUrl] = useState("");
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageError, setImageError] = useState("");
+  const [tableDialogOpen, setTableDialogOpen] = useState(false);
+  const [tableRows, setTableRows] = useState(3);
+  const [tableColumns, setTableColumns] = useState(3);
+  const [tableError, setTableError] = useState("");
+  const tableSelectionRef = useRef<{ index: number; length: number } | null>(
+    null
+  );
 
   function insertImage(url: string) {
     const editor = editorRef.current?.getEditor();
@@ -62,6 +70,47 @@ export function RichTextEditor({
     setImageDialogOpen(false);
   }
 
+  const openTableDialog = useCallback(() => {
+    const range = editorRef.current?.getEditor().getSelection();
+    if (!range) return;
+    tableSelectionRef.current = range;
+    setTableError("");
+    setTableDialogOpen(true);
+  }, []);
+
+  function insertTable(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (
+      !Number.isInteger(tableRows) ||
+      !Number.isInteger(tableColumns) ||
+      tableRows < 1 ||
+      tableRows > 20 ||
+      tableColumns < 1 ||
+      tableColumns > 20
+    ) {
+      setTableError("Jumlah baris dan kolom harus antara 1 dan 20.");
+      return;
+    }
+
+    const editor = editorRef.current?.getEditor();
+    const selection = tableSelectionRef.current;
+    if (!editor || !selection) {
+      setTableError("Posisi kursor tidak ditemukan. Klik editor lalu coba lagi.");
+      return;
+    }
+
+    const table = editor.getModule("table") as TableModule | undefined;
+    if (!table) {
+      setTableError("Fitur tabel tidak tersedia pada editor.");
+      return;
+    }
+
+    editor.setSelection(selection.index, selection.length);
+    table.insertTable(tableRows, tableColumns);
+    tableSelectionRef.current = null;
+    setTableDialogOpen(false);
+  }
+
   const modules = useMemo(
     () => ({
       toolbar: {
@@ -70,16 +119,17 @@ export function RichTextEditor({
           ["bold", "italic", "underline", "strike"],
           [{ list: "ordered" }, { list: "bullet" }],
           ["blockquote", "code-block"],
-          ["link", "image"],
+          ["link", "image", "table"],
           [{ align: [] }],
           ["clean"],
         ],
         handlers: {
           image: () => setImageDialogOpen(true),
+          table: openTableDialog,
         },
       },
     }),
-    []
+    [openTableDialog]
   );
 
   return (
@@ -102,9 +152,82 @@ export function RichTextEditor({
           "link",
           "image",
           "align",
+          "table",
         ]}
         placeholder="Tulis artikel di sini..."
       />
+
+      {tableDialogOpen && (
+        <div className="image-dialog-backdrop" role="presentation">
+          <form
+            className="image-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="table-dialog-title"
+            onSubmit={insertTable}
+          >
+            <div className="section-head" style={{ marginBottom: 0 }}>
+              <h2 id="table-dialog-title" className="h-card">
+                Tambahkan Tabel
+              </h2>
+              <button
+                type="button"
+                className="btn-icon"
+                onClick={() => setTableDialogOpen(false)}
+              >
+                Tutup
+              </button>
+            </div>
+
+            <div className="form-grid-2">
+              <div className="field">
+                <label htmlFor="table-rows" className="field-label">
+                  Jumlah baris
+                </label>
+                <input
+                  id="table-rows"
+                  type="number"
+                  className="input"
+                  min={1}
+                  max={20}
+                  required
+                  value={tableRows}
+                  onChange={(event) => setTableRows(Number(event.target.value))}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="table-columns" className="field-label">
+                  Jumlah kolom
+                </label>
+                <input
+                  id="table-columns"
+                  type="number"
+                  className="input"
+                  min={1}
+                  max={20}
+                  required
+                  value={tableColumns}
+                  onChange={(event) =>
+                    setTableColumns(Number(event.target.value))
+                  }
+                />
+              </div>
+            </div>
+
+            {tableError && (
+              <div role="alert" className="alert-error">
+                {tableError}
+              </div>
+            )}
+
+            <div className="header-actions">
+              <button type="submit" className="btn">
+                Sisipkan Tabel
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {imageDialogOpen && (
         <div className="image-dialog-backdrop" role="presentation">
