@@ -153,6 +153,9 @@ select {
 
 /* ---------- Header & Navigasi ---------- */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   border-bottom: var(--border-width) solid var(--border);
   background-color: var(--bg);
 }
@@ -180,6 +183,55 @@ select {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
+}
+
+.header-menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.header-menu-toggle {
+  display: none;
+}
+
+.menu-toggle-icon,
+.menu-toggle-icon::before,
+.menu-toggle-icon::after {
+  position: absolute;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.menu-toggle-icon::before,
+.menu-toggle-icon::after {
+  content: "";
+  left: 0;
+}
+
+.menu-toggle-icon::before {
+  transform: translateY(-6px);
+}
+
+.menu-toggle-icon::after {
+  transform: translateY(6px);
+}
+
+.header-menu-toggle.is-open .menu-toggle-icon {
+  background-color: transparent;
+}
+
+.header-menu-toggle.is-open .menu-toggle-icon::before {
+  transform: rotate(45deg);
+}
+
+.header-menu-toggle.is-open .menu-toggle-icon::after {
+  transform: rotate(-45deg);
 }
 
 .nav-link {
@@ -908,5 +960,50 @@ select {
   .container,
   .container-wide {
     width: 100%;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .header-menu-toggle {
+    position: relative;
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .header-menu {
+    display: none;
+    flex: 0 0 100%;
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block: var(--space-2) var(--space-1);
+  }
+
+  .header-menu.is-open {
+    display: flex;
+  }
+
+  .header-nav {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nav-link {
+    width: 100%;
+  }
+
+  .header-actions {
+    padding-bottom: var(--space-2);
   }
 }
