@@ -20,11 +20,11 @@ export function HomeClientSections({
     <div className="container">
       {/* Hero Ringkas */}
       <section className="section-block" aria-labelledby="hero-heading">
-        <p className="text-meta">{t.heroBadge}</p>
-        <h1 id="hero-heading" className="h-hero">
+        <p style={{ color:"#000" }} className="text-lead">{t.heroBadge}</p>
+        <h1  id="hero-heading" className="h-hero">
           {t.heroTitle}
         </h1>
-        <p className="text-lead">{t.heroLead}</p>
+        <p style={{ color:"#000" }} className="text-lead">{t.heroLead}</p>
         <div className="header-actions" style={{ marginTop: "var(--space-6)" }}>
           <Link href="/blog" className="btn">
             {t.heroCtaBlog}

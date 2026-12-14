@@ -87,15 +87,13 @@ select {
 
 /* ---------- Layout Containers ---------- */
 .container {
-  width: 100%;
-  max-width: var(--container-reading);
+  width: 80%;
   margin-inline: auto;
   padding-inline: var(--space-4);
 }
 
 .container-wide {
-  width: 100%;
-  max-width: var(--container-wide);
+  width: 80%;
   margin-inline: auto;
   padding-inline: var(--space-4);
 }
@@ -540,7 +538,6 @@ select {
 
 .article-reading-width {
   width: 100%;
-  max-width: calc(var(--container-wide) - var(--space-4) - var(--space-4));
   margin-inline: auto;
 }
 
@@ -580,6 +577,20 @@ select {
 .prose li + li {
   margin-top: var(--space-1);
 }
+
+.prose .ql-indent-1 { margin-left: var(--space-4); }
+.prose .ql-indent-2 { margin-left: var(--space-8); }
+.prose .ql-indent-3 { margin-left: var(--space-12); }
+.prose .ql-indent-4 { margin-left: var(--space-16); }
+.prose .ql-indent-5,
+.prose .ql-indent-6,
+.prose .ql-indent-7,
+.prose .ql-indent-8 { margin-left: calc(var(--space-16) + var(--space-8)); }
+.prose .ql-direction-rtl { direction: rtl; }
+.prose .ql-font-serif { font-family: Georgia, "Times New Roman", serif; }
+.prose .ql-font-monospace { font-family: var(--font-mono); }
+.prose .ql-size-large { font-size: var(--text-lg); }
+.prose .ql-size-huge { font-size: var(--text-xl); }
 
 .prose blockquote {
   padding: var(--space-3) var(--space-4);
@@ -875,10 +886,6 @@ select {
 
 /* ---------- Responsive (Mobile-first) ---------- */
 @media (min-width: 640px) {
-  .article-reading-width {
-    width: 80%;
-  }
-
   .post-card-has-cover {
     grid-template-columns: 200px 1fr;
     align-items: start;
@@ -894,5 +901,12 @@ select {
 
   .form-grid-2 {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .container,
+  .container-wide {
+    width: 100%;
   }
 }

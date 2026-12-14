@@ -14,7 +14,7 @@ export function CertificatesClient({ certificates }: CertificatesClientProps) {
     <div className="container">
       <header className="section-block" style={{ paddingTop: 0 }}>
         <h1 className="h-hero">{t.certificatesTitle}</h1>
-        <p className="text-lead">{t.certificatesSubtitle}</p>
+        <p style={{ color:"#000" }} className="text-lead">{t.certificatesSubtitle}</p>
       </header>
 
       <section style={{ paddingTop: "var(--space-6)" }}>

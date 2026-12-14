@@ -8,11 +8,14 @@ import { usePreferences } from "./PreferencesProvider";
 export function PostCard({ post }: { post: PostWithCategory }) {
   const { lang, t } = usePreferences();
   const dateObj = post.publishedAt ?? post.createdAt;
-  const formattedDate = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(dateObj));
+  const formattedDate = new Intl.DateTimeFormat(
+    lang === "en" ? "en-US" : "id-ID",
+    {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    },
+  ).format(new Date(dateObj));
 
   const categoryName = post.category
     ? lang === "en" && post.category.nameEn
@@ -35,7 +38,9 @@ export function PostCard({ post }: { post: PostWithCategory }) {
       )}
       <div className="form-stack">
         <div className="post-meta-row">
-          <time dateTime={new Date(dateObj).toISOString()}>{formattedDate}</time>
+          <time dateTime={new Date(dateObj).toISOString()}>
+            {formattedDate}
+          </time>
           <span>·</span>
           <span>
             {post.views.toLocaleString()} {t.viewsLabel}
@@ -43,7 +48,10 @@ export function PostCard({ post }: { post: PostWithCategory }) {
           {categoryName && post.category && (
             <>
               <span>·</span>
-              <Link href={`/blog/category/${post.category.slug}`} className="badge">
+              <Link
+                href={`/blog/category/${post.category.slug}`}
+                className="badge"
+              >
                 {categoryName}
               </Link>
             </>
@@ -57,7 +65,12 @@ export function PostCard({ post }: { post: PostWithCategory }) {
           </Link>
         </h3>
 
-        <p className="post-summary">{post.summary}</p>
+        <p
+          style={{ color: "#000", textAlign: "justify" }}
+          className="post-summary"
+        >
+          {post.summary}
+        </p>
 
         {post.tags.length > 0 && (
           <div className="tag-row">

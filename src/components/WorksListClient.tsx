@@ -19,7 +19,7 @@ export function WorksListClient({ projects }: { projects: Project[] }) {
     <div className="container">
       <header className="section-block" style={{ paddingTop: 0 }}>
         <h1 className="h-hero">{t.worksTitle}</h1>
-        <p className="text-lead">{t.worksSubtitle}</p>
+        <p style={{ color:"#000" }} className="text-lead">{t.worksSubtitle}</p>
       </header>
 
       <section style={{ paddingTop: "var(--space-6)" }}>

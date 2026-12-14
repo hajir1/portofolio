@@ -35,7 +35,7 @@ export function BlogListClient({
     <div className="container">
       <header className="section-block" style={{ paddingTop: 0 }}>
         <h1 className="h-hero">{headingTitle}</h1>
-        <p className="text-lead">{subtitle}</p>
+        <p style={{ color:"#000" }} className="text-lead">{subtitle}</p>
       </header>
 
       <section style={{ paddingTop: "var(--space-6)" }}>

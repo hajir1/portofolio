@@ -78,8 +78,7 @@ export function RichTextEditor({
     setTableDialogOpen(true);
   }, []);
 
-  function insertTable(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function insertTable() {
     if (
       !Number.isInteger(tableRows) ||
       !Number.isInteger(tableColumns) ||
@@ -116,12 +115,20 @@ export function RichTextEditor({
       table: true,
       toolbar: {
         container: [
+          [{ font: [] }, { size: [false, "large", "huge"] }],
           [{ header: [1, 2, 3, 4, 5, 6, false] }],
           ["bold", "italic", "underline", "strike"],
-          [{ list: "ordered" }, { list: "bullet" }],
+          [{ color: [] }, { background: [] }],
+          [{ script: "sub" }, { script: "super" }],
+          [
+            { list: "ordered" },
+            { list: "bullet" },
+            { indent: "-1" },
+            { indent: "+1" },
+          ],
           ["blockquote", "code-block"],
+          [{ direction: "rtl" }, { align: [] }],
           ["link", "image", "table"],
-          [{ align: [] }],
           ["clean"],
         ],
         handlers: {
@@ -143,11 +150,18 @@ export function RichTextEditor({
         modules={modules}
         formats={[
           "header",
+          "font",
+          "size",
           "bold",
           "italic",
           "underline",
           "strike",
+          "color",
+          "background",
+          "script",
           "list",
+          "indent",
+          "direction",
           "blockquote",
           "code-block",
           "link",
@@ -160,12 +174,11 @@ export function RichTextEditor({
 
       {tableDialogOpen && (
         <div className="image-dialog-backdrop" role="presentation">
-          <form
+          <div
             className="image-dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby="table-dialog-title"
-            onSubmit={insertTable}
           >
             <div className="section-head" style={{ marginBottom: 0 }}>
               <h2 id="table-dialog-title" className="h-card">
@@ -222,11 +235,11 @@ export function RichTextEditor({
             )}
 
             <div className="header-actions">
-              <button type="submit" className="btn">
+              <button type="button" className="btn" onClick={insertTable}>
                 Sisipkan Tabel
               </button>
             </div>
-          </form>
+          </div>
         </div>
       )}
 

@@ -9,7 +9,7 @@ export function SiteFooter() {
 
   return (
     <footer className="site-footer">
-      <div className="container-wide footer-inner">
+      <div style={{ color:"#000" }} className="container-wide footer-inner">
         <span>
           © {year} Usam Muhazir · {t.footerNote}
         </span>

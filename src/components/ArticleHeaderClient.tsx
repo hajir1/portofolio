@@ -9,11 +9,14 @@ import { ViewCounter } from "./ViewCounter";
 export function ArticleHeaderClient({ post }: { post: PostWithCategory }) {
   const { lang, t } = usePreferences();
   const dateObj = post.publishedAt ?? post.createdAt;
-  const formattedDate = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(dateObj));
+  const formattedDate = new Intl.DateTimeFormat(
+    lang === "en" ? "en-US" : "id-ID",
+    {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    },
+  ).format(new Date(dateObj));
 
   const categoryName = post.category
     ? lang === "en" && post.category.nameEn
@@ -33,14 +36,19 @@ export function ArticleHeaderClient({ post }: { post: PostWithCategory }) {
       <div className="post-meta-row" style={{ marginBottom: "var(--space-3)" }}>
         <span>
           {t.publishedOn}{" "}
-          <time dateTime={new Date(dateObj).toISOString()}>{formattedDate}</time>
+          <time dateTime={new Date(dateObj).toISOString()}>
+            {formattedDate}
+          </time>
         </span>
         <span>·</span>
         <ViewCounter slug={post.slug} initialViews={post.views} track />
         {categoryName && post.category && (
           <>
             <span>·</span>
-            <Link href={`/blog/category/${post.category.slug}`} className="badge">
+            <Link
+              href={`/blog/category/${post.category.slug}`}
+              className="badge"
+            >
               {categoryName}
             </Link>
           </>
@@ -51,7 +59,9 @@ export function ArticleHeaderClient({ post }: { post: PostWithCategory }) {
       <h1 className="h-hero" style={{ marginBottom: "var(--space-3)" }}>
         {post.title}
       </h1>
-      <p className="text-lead article-summary">{post.summary}</p>
+      <p style={{ textAlign: "justify", color:"#000" }} className="text-lead article-summary">
+        {post.summary}
+      </p>
 
       {post.tags.length > 0 && (
         <div className="tag-row" style={{ marginTop: "var(--space-4)" }}>
@@ -64,11 +74,7 @@ export function ArticleHeaderClient({ post }: { post: PostWithCategory }) {
       )}
 
       {coverSrc && (
-        <img
-          src={coverSrc}
-          alt={post.title}
-          className="article-cover"
-        />
+        <img src={coverSrc} alt={post.title} className="article-cover" />
       )}
     </header>
   );
