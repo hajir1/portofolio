@@ -21,6 +21,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
+  icons: {
+    icon: "/favicon.png",
+    apple: "/favicon.png",
+  },
   title: {
     default: "Usam Muhazir · Full-stack Developer & Blog",
     template: "%s · Usam Muhazir",
@@ -33,9 +38,6 @@ export const metadata: Metadata = {
     description:
       "Portofolio dan blog teknis Usam Muhazir — catatan pengembangan web, arsitektur sistem, dan eksplorasi AI.",
     siteName: "Usam Muhazir",
-  },
-  icons: {
-    icon: "/img/Usam-Muhazir.webp",
   },
 };
 
