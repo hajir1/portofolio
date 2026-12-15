@@ -23,20 +23,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "./" },
   icons: {
-    icon: "/favicon.png",
-    apple: "/favicon.png",
+    icon: "/icon.png",
+    apple: "/icon.png",
   },
   title: {
     default: "Usam Muhazir · Full-stack Developer & Blog",
     template: "%s · Usam Muhazir",
   },
   description:
-    "Portofolio dan blog teknis Usam Muhazir — catatan pengembangan web, arsitektur sistem, dan eksplorasi AI.",
+    "Portofolio dan blog Usam Muhazir — catatan pengembangan web, arsitektur sistem, dan eksplorasi AI.",
   openGraph: {
     type: "website",
     title: "Usam Muhazir · Full-stack Developer & Blog",
     description:
-      "Portofolio dan blog teknis Usam Muhazir — catatan pengembangan web, arsitektur sistem, dan eksplorasi AI.",
+      "Portofolio dan blog Usam Muhazir — catatan pengembangan web, arsitektur sistem, dan eksplorasi AI.",
     siteName: "Usam Muhazir",
   },
 };
